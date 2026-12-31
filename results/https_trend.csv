@@ -1,0 +1,4 @@
+dataset,phishing_n,https_count,https_pct,ci_low,ci_high
+External 2020,5714,1904,33.32,32.11,34.55
+PhiUSIIL 2024,100520,48885,48.63,48.32,48.94
+Primary Dec 2026,14666,8755,59.7,58.9,60.49

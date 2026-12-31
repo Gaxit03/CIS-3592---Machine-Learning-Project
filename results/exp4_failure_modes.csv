@@ -1,0 +1,4 @@
+group,n,https_pct,has_path_pct,free_host_pct,avg_hyphens
+True Positives (Caught Phish),5958,59.3,32.4,67.0,1.85
+False Negatives (Missed Phish),101,100.0,21.8,41.6,0.39
+False Positives (False Alarms),1910,99.3,74.9,8.1,0.11

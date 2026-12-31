@@ -1,0 +1,9 @@
+model,phishing_prevalence_pct,tpr,fpr,adjusted_precision,false_alarms_per_true_catch
+PhiUSIIL-only (0% fresh),0.1,0.975,0.987,0.001,1011.4
+PhiUSIIL-only (0% fresh),1.0,0.975,0.987,0.0099,100.23
+PhiUSIIL-only (0% fresh),5.0,0.975,0.987,0.0494,19.24
+PhiUSIIL-only (0% fresh),58.23,0.975,0.987,0.5793,0.73
+Adapted (PhiUSIIL + pool),0.1,0.983,0.439,0.0022,446.49
+Adapted (PhiUSIIL + pool),1.0,0.983,0.439,0.0221,44.25
+Adapted (PhiUSIIL + pool),5.0,0.983,0.439,0.1054,8.49
+Adapted (PhiUSIIL + pool),58.23,0.983,0.439,0.7572,0.32

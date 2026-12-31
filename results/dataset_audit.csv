@@ -1,0 +1,4 @@
+dataset,raw_rows,clean_rows,phishing,legit,phish_pct,unique_domains
+External 2020,11430,11429,5714,5715,50.0,8113
+PhiUSIIL 2024,235795,235370,100520,134850,42.7,219094
+Primary Dec 2026,26152,26152,14666,11486,56.1,17594

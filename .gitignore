@@ -1,0 +1,14 @@
+# OS & editor junk
+.DS_Store
+~$*
+*.swp
+
+# Python / Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Large external benchmark (54 MB — download from UCI ID 967, see data/README.md)
+data/PhiUSIIL_Phishing_URL_Dataset.csv
