@@ -36,7 +36,17 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.tree import DecisionTreeClassifier
 
-OUT = Path("results")
+BASE_DIR = Path(__file__).resolve().parent
+ROOT = BASE_DIR.parent if BASE_DIR.name == "src" else BASE_DIR
+DATA_DIR = ROOT / "data" if (ROOT / "data").is_dir() else ROOT
+
+def find_data_file(filename: str) -> Path:
+    for cand in (DATA_DIR / filename, ROOT / filename):
+        if cand.exists():
+            return cand
+    raise FileNotFoundError(f"Could not find {filename} in {DATA_DIR} or {ROOT}")
+
+OUT = ROOT / "results"
 FIG = OUT / "figures"
 FIG.mkdir(parents=True, exist_ok=True)
 RNG = np.random.default_rng(42)
@@ -172,9 +182,9 @@ def make_models():
 
 def main():
     print("1. Loading and auditing datasets...")
-    raw_phi = pd.read_csv("PhiUSIIL_Phishing_URL_Dataset.csv", encoding="utf-8-sig")[["URL", "label"]]
-    raw_ext = pd.read_csv("dataset_B_05_2020.csv")[["url", "status"]]
-    raw_pri = pd.read_csv("primary_dataset.csv")[["URL", "label"]]
+    raw_phi = pd.read_csv(find_data_file("PhiUSIIL_Phishing_URL_Dataset.csv"), encoding="utf-8-sig")[["URL", "label"]]
+    raw_ext = pd.read_csv(find_data_file("dataset_B_05_2020.csv"))[["url", "status"]]
+    raw_pri = pd.read_csv(find_data_file("primary_dataset.csv"))[["URL", "label"]]
 
     phi = pd.DataFrame({
         "url": raw_phi["URL"],
