@@ -14,8 +14,8 @@ Across **272,951 clean URLs** spanning three eras (External 2020, PhiUSIIL 2024,
 | Finding | Key Evidence |
 | :--- | :--- |
 | **Shortcut Collapse (H1)** | Every legitimate URL in PhiUSIIL 2024 follows `https://www.<domain>` with no path. A one-line heuristic reaches **F1 = 0.995** in-dataset, while an 18-feature Random Forest collapses from **F1 = 0.996 (AUC 0.998)** to **F1 = 0.720 (AUC 0.470, 98.8% FPR)** on Dec 2026 data (HistGB drops to **AUC = 0.274**). |
-| **Cross-Era Convergence** | Stripping path, query, scheme, and prefix shortcuts to retain **8 hostname-only features** causes models trained on 2020 and 2024 to converge on identical Dec 2026 RF performance (**F1 = 0.856, AUC = 0.896**). In an exploratory 4-model check on External 2020 Host-only features, Logistic Regression leads at **F1 = 0.864 (AUC = 0.915, FPR = 18.4%)**. |
-| **Historical Data Poisoning (H3)** | Pooling PhiUSIIL (~188k rows) with 15,747 fresh URLs leaves **FPR stuck at 43.9%**. Across 3 random domain-disjoint seeds, even **50/50 sample weighting** yields **18.5% ± 3.5% FPR**, whereas dropping PhiUSIIL cuts FPR to **7.1% ± 0.6%** (**F1 = 0.935 ± 0.007**; single-seed **F1 = 0.941, FPR = 6.5%**) on same-source Dec 2026 holdout data. *Note: when evaluated in reverse on unseen External 2020 domains, the Fresh Primary-only model flagged **64.6%** of legitimate URLs, showing replacement helps on new data from the same sources rather than guaranteeing universal cross-source transfer.* |
+| **Hostname-Only Transfer** | Stripping path, query, scheme, and prefix shortcuts to retain **8 hostname-only features** gives models trained on 2020 and 2024 the same Dec 2026 RF F1 and AUC to three decimals (a large gain for 2024, a modest one for 2020) (**F1 = 0.856, AUC = 0.896**). In an exploratory 4-model check on External 2020 Host-only features, Logistic Regression leads at **F1 = 0.864 (AUC = 0.915, FPR = 18.4%)**. |
+| **Historical Interference (H3)** | Pooling PhiUSIIL (~188k rows) with 15,747 fresh URLs leaves **FPR stuck at 43.9%**. Across 3 random domain-disjoint seeds, even **50/50 sample weighting** yields **18.5% ± 3.5% FPR**, whereas dropping PhiUSIIL cuts FPR to **7.1% ± 0.6%** (**F1 = 0.935 ± 0.007**; single-seed **F1 = 0.941, FPR = 6.5%**) on same-source Dec 2026 holdout data. *Note: when evaluated in reverse on unseen External 2020 domains, the Fresh Primary-only model flagged **64.6%** of legitimate URLs, showing replacement helps on new data from the same sources rather than guaranteeing universal cross-source transfer.* |
 | **HTTPS Erosion (H2)** | Phishing URLs using HTTPS rose monotonically with non-overlapping 95% Wilson CIs: **33.32%** (2020) → **48.63%** (2024) → **59.70%** (2026). **100% (101/101)** of missed phishing links in the adapted holdout used HTTPS. |
 
 ---
@@ -31,6 +31,7 @@ Across **272,951 clean URLs** spanning three eras (External 2020, PhiUSIIL 2024,
 │   └── README.md                              # Dataset notes & PhiUSIIL UCI download link
 ├── src/
 │   ├── run_study.py                           # Core deterministic ML pipeline (auto-resolves data/ & results/)
+│   ├── run_confidence_threshold.py            # Confidence intervals & threshold check (Tables 5.9, 5.10)
 │   └── run_supplementary_analyses.py          # Added post-run: Tables 5.4, 5.6 & reverse-transfer check
 ├── notebooks/
 │   └── phishing_generalization_study.ipynb    # Interactive notebook displaying tables & charts
@@ -44,7 +45,7 @@ Across **272,951 clean URLs** spanning three eras (External 2020, PhiUSIIL 2024,
 │       ├── fig5_https_trend.png
 │       └── fig6_pr_and_failure_modes.png
 ├── report/
-│   └── Phishing_Generalization_Final_Report.docx   # Final 15-page research report
+│   └── Phishing_Generalization_Final_Report.docx   # Final research report
 └── archive/
     ├── collect.py                             # Earlier 36-website HTML link scraper (saves url, phish, collected)
     ├── collect_hn_api.py                      # Companion OpenPhish + HN Algolia API collector (saves URL, label, source, collected_at)

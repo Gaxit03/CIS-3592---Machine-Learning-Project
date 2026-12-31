@@ -574,7 +574,7 @@ def main():
     for i, v in enumerate(grp["pri_fpr"] * 100):
         axes[1].text(v + 1.5, i, f"{v:.1f}%", va="center", fontsize=8.5)
 
-    fig.suptitle("Experiment 2: Removing Path & Prefix Shortcuts Restores Cross-Era Transfer", fontweight="bold", y=1.02)
+    fig.suptitle("Experiment 2: Removing Feature Groups Does Not Restore Transfer", fontweight="bold", y=1.02)
     plt.tight_layout()
     plt.savefig(FIG / "fig3_ablation.png", dpi=260, bbox_inches="tight")
     plt.close()
@@ -588,7 +588,7 @@ def main():
     axes[0].plot(x_pct, ad_gb["f1"], "s--", color=COLORS["teal"], lw=2.0, label="HistGradientBoosting")
     axes[0].set_xlabel("Fresh Primary Domains Added to Training (%)")
     axes[0].set_ylabel("F1-Score (Untouched Primary Holdout)")
-    axes[0].set_title("F1 Recovery with Domain-Disjoint Adaptation")
+    axes[0].set_title("F1 with Domain-Disjoint Adaptation")
     axes[0].set_ylim(0.5, 1.0)
     axes[0].legend(frameon=False)
 
@@ -596,11 +596,14 @@ def main():
     axes[1].plot(x_pct, ad_rf["fnr"] * 100, "s--", color=COLORS["amber"], lw=2.0, label="False Negative Rate (RF)")
     axes[1].set_xlabel("Fresh Primary Domains Added to Training (%)")
     axes[1].set_ylabel("Error Rate (%)")
-    axes[1].set_title("False Alarms Collapse Immediately with Fresh Data")
+    fresh = adapt_df[(adapt_df["model"] == "RandomForest") & (adapt_df["strategy"] != "PhiUSIIL + Fresh Primary")].iloc[-1]
+    axes[0].axhline(fresh["f1"], ls=":", color="black", label="Fresh only (RF)")
+    axes[1].axhline(fresh["fpr"] * 100, ls=":", color="black", label="Fresh only: false positives")
+    axes[1].set_title("Error Rates as Fresh Data Is Added")
     axes[1].set_ylim(0, 100)
     axes[1].legend(frameon=False)
 
-    fig.suptitle("Experiment 3: Adding Even Small Batches of Fresh Data Fixes False Alarms", fontweight="bold", y=1.02)
+    fig.suptitle("Experiment 3: Pooling Old and Fresh Data Versus Fresh Data Only", fontweight="bold", y=1.02)
     plt.tight_layout()
     plt.savefig(FIG / "fig4_adaptation_curve.png", dpi=260, bbox_inches="tight")
     plt.close()
