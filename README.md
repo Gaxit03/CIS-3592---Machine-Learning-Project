@@ -32,11 +32,12 @@ Across **272,951 clean URLs** spanning three eras (External 2020, PhiUSIIL 2024,
 ├── src/
 │   ├── run_study.py                           # Core deterministic ML pipeline (auto-resolves data/ & results/)
 │   ├── run_confidence_threshold.py            # Confidence intervals & threshold check (Tables 5.9, 5.10)
-│   └── run_supplementary_analyses.py          # Added post-run: Tables 5.4, 5.6 & reverse-transfer check
+│   └── run_supplementary_analyses.py          # Added post-run: Tables 5.4, 5.6 & reverse-transfer check (writes exp5_fresh_to_ext2020.csv)
 ├── notebooks/
+│   ├── analysis.ipynb                         # Data collection & merging notebook
 │   └── phishing_generalization_study.ipynb    # Interactive notebook displaying tables & charts
 ├── results/
-│   ├── *.csv                                  # 11 exported experiment & audit tables
+│   ├── *.csv                                  # 13 exported experiment & audit tables
 │   └── figures/
 │       ├── fig1_dataset_shift.png
 │       ├── fig2_cross_dataset_f1.png
@@ -72,8 +73,9 @@ Across **272,951 clean URLs** spanning three eras (External 2020, PhiUSIIL 2024,
 
 ## References
 
-1. Prasad, A., & Chandra, S. (2024). *PhiUSIIL Phishing URL (Website) [Dataset].* UCI Machine Learning Repository (ID 967). https://doi.org/10.1016/j.cose.2023.103545
-2. Hannousse, A., & Yahiouche, S. (2021). *Web page phishing detection [Dataset].* Mendeley Data, V3. https://doi.org/10.17632/c2gw7fy2j4.3
-3. Petchetti, S. C. (2026). *Beyond 99.9% accuracy: feature engineering and dataset artefacts in phishing URL detection.* Royal Society Open Science. https://doi.org/10.1098/rsos.260829
-4. OpenPhish Community Feed: https://github.com/openphish/public_feed
-5. Hacker News Algolia Search API: https://hn.algolia.com/api/v1/search_by_date
+1. Prasad, A., & Chandra, S. (2024). *PhiUSIIL Phishing URL (Website) [Dataset].* UCI Machine Learning Repository (ID 967). https://archive.ics.uci.edu/dataset/967/phiusiil+phishing+url+dataset | https://doi.org/10.1016/j.cose.2023.103545
+2. Petchetti, S. C. (2026). *Beyond 99.9% accuracy: feature engineering and dataset artefacts in phishing URL detection.* Royal Society Open Science. https://doi.org/10.1098/rsos.260829
+3. OpenPhish Community Feed (2026). *Public Phishing Feed Repository.* https://github.com/openphish/public_feed
+4. Hacker News Algolia Search API (2026). *Search by Date Endpoint.* https://hn.algolia.com/api/v1/search_by_date
+5. Hannousse, A., & Yahiouche, S. (2021). *Web page phishing detection [Dataset].* Mendeley Data, V3. https://doi.org/10.17632/c2gw7fy2j4.3
+6. Sanduwara, A. G. (2026). *CIS-3592 Machine Learning Project, Codebase and Results [GitHub Repository].* https://github.com/Gaxit03/CIS-3592---Machine-Learning-Project
